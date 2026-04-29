@@ -1,6 +1,7 @@
 [class*="VibeResetButton_root"][class*="VibePage_context"] {
     flex-direction: column;
     gap: 5px;
+    padding-bottom: 15px;
     height: fit-content !important;
     align-items: center;
 }
@@ -67,8 +68,7 @@
     font-weight: 700;
 }
 
-.tovibe-form:hover .tovibe-input::placeholder,
-.tovibe-form:focus-within .tovibe-input::placeholder {
+.tovibe-input:focus::placeholder {
     transition: all cubic-bezier(0.175, 0.885, 0.32, 1.275) 1.55s;
     color: rgba(228, 239, 245, 0.78);
 }

@@ -6,13 +6,13 @@ const addonConfig = {
     version: '1.0.0',
     author: 'Maks1mio',
     type: 'script',
-    image: '',
-    banner: '',
+    image: 'Assets/image.png',
+    banner: 'Assets/banner.png',
     libraryLogo: '',
     tags: ['yandex-music', 'vibe', 'search'],
     dependencies: [],
     allowedUrls: [],
-    supportedVersions: [],
+    supportedVersions: ['^5.97.3'],
 }
 
 export default addonConfig

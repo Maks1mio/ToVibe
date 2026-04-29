@@ -179,7 +179,7 @@ function installPlaybackMethodGuards(pb: any): void {
                     const message = extractErrorMessage(error)
                     if (shouldSuppressFeedbackError(message) || shouldSuppressMstDetachedError(message)) {
                         LOG(`${methodName} suppressed known context/session error`)
-                        return undefined
+                        return Promise.resolve(undefined)
                     }
                     throw error
                 })
@@ -187,7 +187,7 @@ function installPlaybackMethodGuards(pb: any): void {
                 const message = extractErrorMessage(error)
                 if (shouldSuppressFeedbackError(message) || shouldSuppressMstDetachedError(message)) {
                     LOG(`${methodName} suppressed known context/session error`)
-                    return undefined
+                    return Promise.resolve(undefined)
                 }
                 throw error
             }
@@ -216,14 +216,14 @@ function installGlobalVibeGuard(ctx: any): void {
                 return Promise.resolve(originalSendFeedback.apply(this, args)).catch((error: unknown) => {
                     if (shouldSuppressFeedbackError((error as { message?: unknown })?.message ?? error)) {
                         LOG('VibeContext.sendFeedback suppressed missing-session error')
-                        return undefined
+                        return Promise.resolve(undefined)
                     }
                     throw error
                 })
             } catch (error) {
                 if (shouldSuppressFeedbackError((error as { message?: unknown })?.message ?? error)) {
                     LOG('VibeContext.sendFeedback suppressed missing-session error')
-                    return undefined
+                    return Promise.resolve(undefined)
                 }
                 throw error
             }
@@ -234,13 +234,13 @@ function installGlobalVibeGuard(ctx: any): void {
     if (!proto.__tovibeLogVibeErrorGuard && typeof proto.logVibeError === 'function') {
         const originalLogVibeError = proto.logVibeError
         proto.logVibeError = function (...args: unknown[]) {
-            if (isQ2VContextInstance(this)) return
+            if (isQ2VContextInstance(this)) return Promise.resolve(undefined)
             const firstArg = args[0] as { message?: unknown; cause?: { message?: unknown } } | undefined
             const message = firstArg?.message
             const causeMessage = firstArg?.cause?.message
             if (shouldSuppressFeedbackError(message) || shouldSuppressFeedbackError(causeMessage)) {
                 LOG('VibeContext.logVibeError suppressed missing-session error')
-                return
+                return Promise.resolve(undefined)
             }
             return originalLogVibeError.apply(this, args)
         }
@@ -385,13 +385,15 @@ function createWidget(initialQuery = ''): HTMLElement {
     const refreshFromPlayer = () => {
         const wave = getCurrentWaveQuery()
         if (!wave) return false
-        if (input.value.trim()) return true
+        if (document.activeElement === input) return true
         if (isMyWaveLabel(wave)) {
+            input.value = ''
             input.placeholder = 'Моя волна'
             updateClearState()
             return true
         }
         input.value = wave
+        input.placeholder = 'Новый вайб'
         updateClearState()
         return true
     }
@@ -405,6 +407,7 @@ function createWidget(initialQuery = ''): HTMLElement {
             }, delay)
         }
     }
+    window.setInterval(refreshFromPlayer, 800)
 
     form.addEventListener('submit', (e) => {
         e.preventDefault()
@@ -426,6 +429,8 @@ function createWidget(initialQuery = ''): HTMLElement {
         e.preventDefault()
         e.stopPropagation()
         input.value = ''
+        input.blur()
+        clear.blur()
         updateClearState()
         resetWave()
     })

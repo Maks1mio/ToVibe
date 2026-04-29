@@ -1,16 +1,12 @@
-# PulseSync Addon Template
+![ToVibe в Яндекс Музыке](Assets/screenshot.png)
 
-Пример `script`-аддона для PulseSync.
+`ToVibe` помогает быстро настроить «Мою волну» под то, что хочется слушать прямо сейчас.
 
-Стили подключаются через `script.css`.
-Схема настроек читается из `handleEvents.json`, а пользовательские значения PulseSync хранит отдельно в `pulsesync.settings.json`.
+Например:
+- `спокойный вечер`
+- `j-pop`
+- `phonk`
+- `грустный русский рок`
+- ну или `какашечки фонк` ¯\_(ツ)_/¯
 
-`handleEvents.json` поддерживает автор аддона.
-`pulsesync.settings.json` создаётся самим PulseSync и не считается частью исходников.
-
-Файлы:
-
-- `script.js`
-- `script.css`
-- `handleEvents.json`
-- `metadata.json`
+Вы просто вводите запрос - и волна сразу подстраивается под него.
