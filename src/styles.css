@@ -1,0 +1,111 @@
+[class*="VibeResetButton_root"][class*="VibePage_context"] {
+    flex-direction: column;
+    gap: 5px;
+    height: fit-content !important;
+    align-items: center;
+}
+
+.tovibe-hidden-native {
+    display: none !important;
+}
+
+[class*="VibeResetButton_root"][class*="VibePage_context"] [class*="VibeResetButton_contextWrapper"],
+[class*="VibeResetButton_root"][class*="VibePage_context"] [class*="VibeResetButton_context"],
+[class*="VibeResetButton_root"][class*="VibePage_context"] [class*="VibeResetButton_button"] {
+    display: none !important;
+}
+
+.tovibe-root {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin-left: 0;
+    width: 100%;
+}
+
+.tovibe-root-inline {
+    flex-shrink: 0;
+    order: 2;
+}
+
+.tovibe-form {
+    align-items: center;
+    background-color: hsla(0, 0%, 100%, 0.08);
+    border-radius: var(--ym-radius-size-xxxl);
+    cursor: pointer;
+    display: flex;
+    flex: 1 1;
+    height: 100%;
+    justify-content: space-between;
+    outline: none;
+    overflow: hidden;
+    padding-inline-end: var(--ym-spacer-size-m);
+    padding-inline-start: var(--ym-spacer-size-m);
+    position: relative;
+}
+
+.tovibe-input {
+    transition: all cubic-bezier(0.175, 0.885, 0.32, 1.275) 1.55s;
+    border: none;
+    background: transparent;
+    color: var(--logo-color, var(--ym-logo-color-primary-variant));
+    font-size: 34px;
+    font-family: inherit;
+    font-weight: 800;
+    line-height: 2;
+    outline: none;
+    width: 100%;
+    min-width: 0;
+    text-align: center;
+    caret-color: var(--logo-color, var(--ym-logo-color-primary-variant));
+}
+
+.tovibe-input::placeholder {
+    transition: all cubic-bezier(0.175, 0.885, 0.32, 1.275) 1.55s;
+    color: var(--logo-color, var(--ym-logo-color-primary-variant));
+    font-weight: 700;
+}
+
+.tovibe-form:hover .tovibe-input::placeholder,
+.tovibe-form:focus-within .tovibe-input::placeholder {
+    transition: all cubic-bezier(0.175, 0.885, 0.32, 1.275) 1.55s;
+    color: rgba(228, 239, 245, 0.78);
+}
+
+.tovibe-clear {
+    color: #ff0;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    background: #ffff004d;
+    border: none;
+    border-radius: 125px;
+    flex-shrink: 0;
+    justify-content: center;
+    align-items: center;
+    width: 60px;
+    height: 60px;
+    transition: background .15s, color .15s, opacity .15s;
+    display: flex;
+    position: absolute;
+    top: 50%;
+    right: 5px;
+    transform: translateY(-50%);
+}
+
+.tovibe-form:hover .tovibe-clear,
+.tovibe-form:focus-within .tovibe-clear {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.tovibe-form[data-has-text='false'] .tovibe-clear {
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+.tovibe-clear:hover {
+    background: rgba(255, 255, 255, 0.22);
+    color: #fff;
+}
